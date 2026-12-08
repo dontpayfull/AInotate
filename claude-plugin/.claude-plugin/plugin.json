@@ -1,7 +1,7 @@
 {
   "name": "ainotate",
   "displayName": "AInotate",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Annotated screenshots for AI agents: numbered steps, Skitch-style arrows, boxes, labels and solid redaction, placed where they cover the least content. Skill plus MCP server (needs uv and Python 3.11+).",
   "author": {
     "name": "DontPayFull",

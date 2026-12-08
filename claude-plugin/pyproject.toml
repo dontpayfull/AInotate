@@ -3,16 +3,16 @@
 # scripts/lock_plugin.py updates the pin and the lock after each release is on PyPI.
 [project]
 name = "ainotate-claude-plugin"
-version = "0.1.9"
+version = "0.1.10"
 requires-python = ">=3.11"
-dependencies = ["ainotate[all]==0.1.9"]
+dependencies = ["ainotate[all]==0.1.10"]
 
 [tool.uv]
 package = false
 environments = [
-  "sys_platform == 'darwin' and platform_machine == 'arm64'",
-  "sys_platform == 'darwin' and platform_machine == 'x86_64'",
-  "sys_platform == 'linux' and platform_machine == 'x86_64'",
-  "sys_platform == 'linux' and platform_machine == 'aarch64'",
-  "sys_platform == 'win32' and platform_machine == 'AMD64'",
+  "sys_platform == 'darwin' and platform_machine == 'arm64' and platform_python_implementation == 'CPython'",
+  "sys_platform == 'darwin' and platform_machine == 'x86_64' and platform_python_implementation == 'CPython'",
+  "sys_platform == 'linux' and platform_machine == 'x86_64' and platform_python_implementation == 'CPython'",
+  "sys_platform == 'linux' and platform_machine == 'aarch64' and platform_python_implementation == 'CPython'",
+  "sys_platform == 'win32' and platform_machine == 'AMD64' and platform_python_implementation == 'CPython'",
 ]
