@@ -4,6 +4,17 @@ All notable changes to AInotate.
 
 ## Unreleased
 
+### Changed
+- The Claude plugin moved to `claude-plugin/`, as the Claude directory asks: a plain uv project
+  that pins the release in `uv.lock` (every package with its hash) and starts the server with
+  `uv run --frozen --isolated`. It needs uv and Python 3.11 or newer. The skill lives there too
+  (`skills/` at the root links to it); `scripts/lock_plugin.py` updates the lock after a release.
+  Codex reads its own manifest (`.codex-plugin/plugin.json`, marketplace in `.agents/plugins/`).
+- The skill no longer shows install commands: it points to the install page and to the new
+  `docs/mcp-setup.md`, which keeps the client config paths.
+- `doctor`: in a throwaway environment (the plugin's `uv run --isolated`) the Chromium fix uses
+  `uvx --from playwright==<version>` instead of an interpreter path that is gone afterwards.
+
 ### Fixed
 - Guides: the HTML heading and page title showed the last step's title instead of the guide
   title, and so did the Playwright PDF (#7, thanks @Pranav-Bobde). The intro now gets the same

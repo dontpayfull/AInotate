@@ -153,3 +153,15 @@ def test_ocr_check_uses_available_backends(monkeypatch):
     monkeypatch.setattr(ocr, "available_backends", lambda: ["tesseract"])
     c = doctor.check_ocr()
     assert c.ok and "tesseract" in c.detail and not c.fix
+
+
+def test_chromium_fix_survives_a_throwaway_environment(monkeypatch):
+    # the Claude plugin runs `uv run --isolated`: its interpreter path is gone after the server exits
+    monkeypatch.setattr(doctor, "_os", lambda: "Darwin")
+    monkeypatch.setattr(doctor.sys, "prefix", "/Users/x/.cache/uv/builds-v0/.tmpAbC")
+    fix = doctor._chromium_install()
+    assert fix.startswith('uvx --from "playwright==') and fix.endswith(" playwright install chromium")
+    monkeypatch.setattr(doctor.sys, "prefix", "/Users/x/project/.venv")
+    assert doctor._chromium_install() == f'"{doctor.sys.executable}" -m playwright install chromium'
+    monkeypatch.setattr(doctor, "_os", lambda: "Linux")
+    assert "--with-deps chromium" in doctor._chromium_install()

@@ -21,8 +21,9 @@ ainotate shoot spec.json --draft          # url + marks with "target"
 ainotate capture https://en.wikipedia.org/wiki/Screenshot \
   --target search='{"selector": "#searchInput"}'   # JSON: image_path, scale, rects
 ```
-Needs `pip install "ainotate[web]"` and a Chromium download once (`ainotate doctor` prints the
-exact command). Headless and logged out. For a persistent profile: `capture --user-data-dir DIR`.
+Needs the `web` extra and a Chromium build for Playwright (see https://www.dontpayfull.com/labs/ainotate/#install;
+`ainotate doctor` checks both). Headless
+and logged out. For a persistent profile: `capture --user-data-dir DIR`.
 Firefox or WebKit: `--browser firefox|webkit` (launch mode only).
 
 ## 2. Attach to a browser that is already running (CDP)
@@ -36,8 +37,8 @@ ainotate capture --cdp http://127.0.0.1:9222 --tab-contains example.com/cart \
   --target total='{"text": "Total"}'
 ```
 In a `shoot` spec: `"cdp_url": "http://127.0.0.1:9222", "page_url_contains": "example.com/cart"`
-(add `"url"` to open a new tab instead). Check the port first:
-`curl -s http://127.0.0.1:9222/json/version`.
+(add `"url"` to open a new tab instead). Check the port first: `ainotate doctor` reports the
+CDP browser, or open http://127.0.0.1:9222/json/version in any browser.
 
 Starting a browser with a port (close it normally first):
 - macOS: `open -na "Google Chrome" --args --remote-debugging-port=9222

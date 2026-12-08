@@ -1,8 +1,9 @@
 """Set the release version everywhere it is written down: `python scripts/bump.py 0.1.6`.
 
-The package, the Claude/Codex plugin, the Gemini CLI extension, the MCP Registry entry and the
-Desktop extension each carry the version, and the launchers pin `ainotate[all]==<version>`
-(directories reject an unpinned uvx). tests/test_extra.py fails when they disagree.
+The package, the Codex plugin, the Gemini CLI extension, the MCP Registry entry and the Desktop extension each
+carry the version, and the launchers pin `ainotate[all]==<version>` (directories reject an
+unpinned uvx). tests/test_extra.py fails when they disagree. The Claude plugin in
+claude-plugin/ follows later: run scripts/lock_plugin.py once the release is on PyPI.
 """
 from __future__ import annotations
 
@@ -11,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-JSON_FILES = [".claude-plugin/plugin.json", "gemini-extension.json", "server.json", "packaging/mcpb/manifest.json"]
+JSON_FILES = [".codex-plugin/plugin.json", "gemini-extension.json", "server.json", "packaging/mcpb/manifest.json"]
 PIN = re.compile(r"ainotate\[all\](==[0-9A-Za-z.+-]+)?")
 
 

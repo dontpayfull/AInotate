@@ -128,14 +128,33 @@ _PW_PROBE = (
     "print(v)\n")
 
 
+def _chromium_install() -> str:
+    """The command that downloads Chromium for this Playwright. A throwaway environment (the
+    Claude plugin runs `uv run --isolated`) is gone once the server exits, so its interpreter
+    path would be useless: point at the same Playwright version through uvx instead."""
+    deps = " --with-deps" if _os() == "Linux" else ""
+    if _ephemeral_env():
+        try:
+            from importlib.metadata import version
+            v = version("playwright")
+        except Exception:
+            v = ""
+        pin = f"playwright=={v}" if v else "playwright"
+        return f'uvx --from "{pin}" playwright install{deps} chromium'
+    return f'"{sys.executable}" -m playwright install{deps} chromium'
+
+
+def _ephemeral_env() -> bool:
+    prefix = Path(sys.prefix).resolve().as_posix()
+    return "/builds-v0/" in prefix or ("/.cache/uv/" in prefix and "/environments" in prefix)
+
+
 def check_playwright() -> Check:
     if importlib.util.find_spec("playwright") is None:
         return Check("playwright", False, "package not installed (needed for `ainotate capture`)",
                      _pip("web") + " && " + f'"{sys.executable}" -m playwright install chromium',
                      required=False)
-    install = f'"{sys.executable}" -m playwright install chromium'
-    if _os() == "Linux":
-        install = f'"{sys.executable}" -m playwright install --with-deps chromium'
+    install = _chromium_install()
     try:
         r = subprocess.run([sys.executable, "-c", _PW_PROBE], capture_output=True, text=True,
                            timeout=SLOW_TIMEOUT)

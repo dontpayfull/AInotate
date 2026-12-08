@@ -13,7 +13,7 @@
 [![PyPI](https://img.shields.io/pypi/v/ainotate)](https://pypi.org/project/ainotate/)
 [![Python](https://img.shields.io/pypi/pyversions/ainotate)](https://pypi.org/project/ainotate/)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](https://github.com/dontpayfull/AInotate/blob/main/LICENSE)
-[![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2)](https://github.com/dontpayfull/AInotate/blob/main/skills/ainotate/references/mcp.md)
+[![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2)](https://github.com/dontpayfull/AInotate/blob/main/docs/mcp-setup.md)
 
 ![Hacker News with Skitch-style arrows: Discussion, Post a link and a numbered Sign in step, in a browser window on a sunset gradient](https://raw.githubusercontent.com/dontpayfull/AInotate/main/docs/images/skitch-arrows.png)
 
@@ -57,7 +57,7 @@ a ticket or a guide.
 |---|---|
 | Homebrew (macOS) | `brew install dontpayfull/tap/ainotate` |
 | pipx or uv (Python 3.10+) | `pipx install "ainotate[all]"` or `uv tool install "ainotate[all]"` |
-| Claude plugin | only [uv](https://docs.astral.sh/uv/): step 2 brings AInotate along |
+| Claude plugin | [uv](https://docs.astral.sh/uv/) and Python 3.11+: step 2 brings AInotate along |
 | Claude Desktop extension | nothing to install first |
 
 Then `ainotate doctor` checks the machine and prints the exact fix for
@@ -84,9 +84,10 @@ marketplace update ainotate`; the Desktop extension by opening the newer
 ```
 
 AInotate runs on your own computer: Cowork reaches it through the Claude
-desktop app, so keep the app open while a task uses it. The plugin runs
-AInotate with `uvx`, pinned to its release, so it needs
-[uv](https://docs.astral.sh/uv/).
+desktop app, so keep the app open while a task uses it. The Claude
+plugin runs a locked copy of its release with `uv run` (every package
+pinned with its hash in `claude-plugin/uv.lock`), so it needs
+[uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
 
 The **skill** teaches an agent when and how to annotate: pick a source,
 find exact positions, annotate, read the image to verify, deliver. The
@@ -100,7 +101,7 @@ npx skills add dontpayfull/AInotate      # any agent the skills CLI knows (Curso
 ```
 
 Config paths for every OS, permissions and the tool list:
-[skills/ainotate/references/mcp.md](https://github.com/dontpayfull/AInotate/blob/main/skills/ainotate/references/mcp.md).
+[docs/mcp-setup.md](https://github.com/dontpayfull/AInotate/blob/main/docs/mcp-setup.md).
 
 **3. Ask.** "Show me where to switch Wikipedia to dark mode." The agent
 captures the page, annotates it, checks it and sends the image. With the
@@ -175,7 +176,7 @@ The output path is printed on stdout. Images are saved to
 lists every command (capture, annotate, locate by OCR, grid, zoom, window
 capture with UI element targets, elements, guide, compare, animate, copy,
 install-skill); the full spec is in
-[skills/ainotate/references/spec.md](https://github.com/dontpayfull/AInotate/blob/main/skills/ainotate/references/spec.md). Exit codes: `0` ok,
+[claude-plugin/skills/ainotate/references/spec.md](https://github.com/dontpayfull/AInotate/blob/main/claude-plugin/skills/ainotate/references/spec.md). Exit codes: `0` ok,
 `1` cannot save, `2` invalid spec, `3` cannot draw, `4` capture failed or an
 optional dependency is missing, `5` ambiguous text target, `6` target not
 found.

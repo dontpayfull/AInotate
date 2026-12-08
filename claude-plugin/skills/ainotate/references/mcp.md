@@ -5,47 +5,12 @@ one JSON status (`ok`, paths, image size, warnings, suggestions) and, when it ma
 JPEG preview of at most 1024 px so the model can check the result cheaply. Full-size files stay
 on disk. Failures come back as `ok: false` with the problem and a suggested fix.
 
-## Install
+## Install and client setup
 
-```bash
-brew install dontpayfull/tap/ainotate   # or: pipx install "ainotate[all]" / uv tool install "ainotate[all]"
-ainotate doctor                         # prints the Chromium download command
-```
-
-No install at all: the Claude plugin (`/plugin marketplace add dontpayfull/AInotate` in Claude
-Code; Customize > Plugins > Add marketplace in Cowork) and the Desktop extension
-(`ainotate-<version>.mcpb` from the GitHub releases) fetch AInotate themselves.
-
-## Claude Desktop
-
-Edit `claude_desktop_config.json` (Claude menu > Settings > Developer > Edit Config), then quit
-and reopen Claude.
-
-- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- Windows: `%APPDATA%\Claude\claude_desktop_config.json` (Windows support is experimental:
-  implemented and unit-tested with mocks, not yet verified on real machines)
-
-Installed with Homebrew, pipx or uv tool:
-```json
-{"mcpServers": {"ainotate": {"command": "ainotate", "args": ["mcp"]}}}
-```
-
-Without installing, through `uvx`:
-```json
-{"mcpServers": {"ainotate": {"command": "uvx",
-  "args": ["--from", "ainotate[all]", "ainotate", "mcp"]}}}
-```
-
-Claude Desktop does not read your shell profile, so `ainotate` or `uvx` may not be on its PATH.
-Use the full path from `which ainotate` (macOS) or `where ainotate` (Windows):
-```json
-{"mcpServers": {"ainotate": {
-  "command": "/Users/you/.local/bin/ainotate", "args": ["mcp"]}}}
-```
-```json
-{"mcpServers": {"ainotate": {
-  "command": "C:\\Users\\you\\.local\\bin\\ainotate.exe", "args": ["mcp"]}}}
-```
+Installing AInotate and adding it to Claude Desktop, Claude Code, Codex, Cursor, Gemini CLI or
+another MCP client: https://www.dontpayfull.com/labs/ainotate/#install lists every install
+method, and https://github.com/dontpayfull/AInotate/blob/main/docs/mcp-setup.md has the config
+file paths and the PATH note for Claude Desktop. The Claude plugin starts the server by itself.
 
 Optional environment (inside the server entry): `"env": {"AINOTATE_OUTPUT_DIR": "...",
 "AINOTATE_CDP": "http://127.0.0.1:9222"}`.
@@ -55,7 +20,8 @@ Optional environment (inside the server entry): `"env": {"AINOTATE_OUTPUT_DIR": 
 - macOS screen and window capture need Screen Recording permission for the app that runs the
   server: **Claude** (System Settings > Privacy & Security > Screen & System Audio Recording),
   then restart Claude. The `doctor` tool checks it.
-- Web capture needs Chromium downloaded once; `doctor` gives the command.
+- Web capture needs a Chromium build for Playwright; the `doctor` tool says whether it is there
+  and links to the install steps.
 
 ## Other clients
 

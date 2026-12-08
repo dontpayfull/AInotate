@@ -1,0 +1,44 @@
+{
+  "name": "ainotate",
+  "displayName": "AInotate",
+  "version": "0.1.9",
+  "description": "Annotated screenshots for AI agents: numbered steps, Skitch-style arrows, boxes, labels and solid redaction, placed where they cover the least content. Skill plus MCP server (needs uv and Python 3.11+).",
+  "author": {
+    "name": "DontPayFull",
+    "url": "https://www.dontpayfull.com"
+  },
+  "homepage": "https://www.dontpayfull.com/labs/ainotate/",
+  "repository": "https://github.com/dontpayfull/AInotate",
+  "license": "AGPL-3.0-or-later",
+  "documentationUrl": "https://www.dontpayfull.com/labs/ainotate/#get-started",
+  "supportUrl": "https://github.com/dontpayfull/AInotate/issues",
+  "privacyPolicyUrl": "https://www.dontpayfull.com/labs/ainotate/legal/#privacy",
+  "termsOfServiceUrl": "https://www.dontpayfull.com/labs/ainotate/legal/#terms",
+  "keywords": [
+    "screenshot",
+    "annotation",
+    "mcp",
+    "skill",
+    "redaction",
+    "documentation"
+  ],
+  "mcpServers": {
+    "ainotate": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--project",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--frozen",
+        "--isolated",
+        "--no-dev",
+        "--no-build",
+        "--no-config",
+        "--no-python-downloads",
+        "${CLAUDE_PLUGIN_ROOT}/server.py"
+      ]
+    }
+  }
+}

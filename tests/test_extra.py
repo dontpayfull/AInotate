@@ -256,10 +256,32 @@ def test_every_manifest_carries_the_package_version():
     root = Path(__file__).resolve().parents[1]
     v = ainotate.__version__
     assert re.search(rf'^version = "{re.escape(v)}"', (root / "pyproject.toml").read_text(), re.M)
-    for name in (".claude-plugin/plugin.json", "gemini-extension.json", "server.json", "packaging/mcpb/manifest.json"):
+    for name in (".codex-plugin/plugin.json", "gemini-extension.json", "server.json", "packaging/mcpb/manifest.json"):
         text = (root / name).read_text()
         assert json.loads(text)["version"] == v, name
         assert set(re.findall(r"ainotate\[all\]==([^'\"\s]+)", text)) <= {v}, name
-    for name in (".claude-plugin/plugin.json", "gemini-extension.json"):
+    for name in (".codex-plugin/plugin.json", "gemini-extension.json"):
         assert f"ainotate[all]=={v}" in (root / name).read_text(), f"{name}: unpinned uvx"
     assert (root / "skills" / "ainotate" / "SKILL.md").is_file()
+    assert (root / "claude-plugin" / "skills" / "ainotate" / "SKILL.md").is_file()
+
+
+def test_claude_plugin_is_a_locked_uv_project():
+    """The directory refuses a bare `uvx` launcher: the plugin pins one release in a locked uv
+    project and starts it with `uv run --frozen`, and the version, pin and lock agree."""
+    import json
+    import re
+    from pathlib import Path
+    plugin = Path(__file__).resolve().parents[1] / "claude-plugin"
+    manifest = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text())
+    v = manifest["version"]
+    assert f'dependencies = ["ainotate[all]=={v}"]' in (plugin / "pyproject.toml").read_text()
+    lock = (plugin / "uv.lock").read_text()
+    assert re.search(rf'name = "ainotate"\nversion = "{re.escape(v)}"\nsource = {{ registry', lock)
+    assert (plugin / "uv.lock").stat().st_size < 256 * 1024, "the directory reads files under 256 KiB"
+    args = manifest["mcpServers"]["ainotate"]["args"]
+    assert manifest["mcpServers"]["ainotate"]["command"] == "uv" and args[0] == "run"
+    assert {"--frozen", "--isolated", "--no-build", "--no-python-downloads"} <= set(args)
+    assert args[-1] == "${CLAUDE_PLUGIN_ROOT}/server.py" and (plugin / "server.py").is_file()
+    files = [p for p in plugin.rglob("*") if p.is_file()]
+    assert len(files) < 512 and all(p.stat().st_size < 256 * 1024 for p in files)
