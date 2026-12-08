@@ -2,7 +2,7 @@
 
 All notable changes to AInotate.
 
-## Unreleased
+## 0.1.10 - 2026-12-08
 
 ### Changed
 - The Claude plugin moved to `claude-plugin/`, as the Claude directory asks: a plain uv project
